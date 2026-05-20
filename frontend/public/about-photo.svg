@@ -1,0 +1,27 @@
+<svg width="1200" height="1200" viewBox="0 0 1200 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08101f"/>
+      <stop offset="100%" stop-color="#08101f" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00f5d4"/>
+      <stop offset="100%" stop-color="#0086ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1200" rx="100" fill="url(#bgGradient)" />
+  <circle cx="600" cy="420" r="240" fill="#15233e" stroke="#00f5d4" stroke-width="16" />
+  <path d="M430 745c0-110 90-200 200-200s200 90 200 200H430Z" fill="#1f314f" />
+  <path d="M440 380c0-90 70-160 160-160s160 70 160 160" fill="#1f314f" />
+  <path d="M550 420c0-45 35-80 80-80s80 35 80 80v120H550V420Z" fill="#00f5d4" opacity="0.18" />
+  <path d="M600 430c-82 0-150 19-150 42v70h300v-70c0-23-68-42-150-42Z" fill="#213556" />
+  <path d="M505 520c22 18 58 20 95 20 37 0 73-2 95-20 40 12 61 29 61 53v30H444v-30c0-24 21-41 61-53Z" fill="#18304f" />
+  <path d="M680 318c24 8 45 26 57 52 18 38 16 78 11 98-6 25-34 30-46 31-28 3-26-20-20-44 6-23 3-61-14-92-12-21-24-26-32-20-9 7-6 26-3 45 2 16 2 44-10 60-14 20-42 18-52 0-8-14-5-42-2-58 4-22 7-36-12-45-13-6-31-2-41 20-20 43-16 90-2 112 9 15 28 28 54 18 22-8 34-26 34-26s-3 21-16 38c-20 24-52 28-80 21-34-8-60-31-72-59-14-34-16-80 3-118 15-30 42-52 73-56 35-5 70 9 92 34 22-25 57-40 92-34Z" fill="#00f5d4" opacity="0.12" />
+  <rect x="250" y="905" width="700" height="120" rx="60" fill="#123048" />
+  <rect x="325" y="840" width="550" height="30" rx="15" fill="#00f5d4" opacity="0.3" />
+  <rect x="325" y="905" width="420" height="20" rx="10" fill="#00f5d4" opacity="0.25" />
+  <rect x="325" y="940" width="250" height="20" rx="10" fill="#00f5d4" opacity="0.18" />
+  <circle cx="560" cy="460" r="14" fill="#00f5d4" />
+  <circle cx="645" cy="460" r="14" fill="#00f5d4" />
+  <path d="M520 580c24 22 60 22 84 0" stroke="#00f5d4" stroke-width="18" stroke-linecap="round" />
+</svg>
