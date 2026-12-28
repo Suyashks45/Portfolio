@@ -1,105 +1,86 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
+import { ArrowRight, MapPin } from 'lucide-react'
+import { experiences } from '../data/portfolioData'
+import { Reveal, SectionHeading } from './ui/MotionPrimitives'
 
 export default function Experience() {
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true)
-        }
-      },
-      { threshold: 0.1 }
-    )
-
-    const section = document.getElementById('experience-content')
-    if (section) observer.observe(section)
-    return () => observer.disconnect()
-  }, [])
-
-  const experiences = [
-    {
-      company: 'Paytm (One97 Communications Ltd.)',
-      position: 'QA Automation Intern',
-      duration: 'April 2025 - October 2025',
-      location: 'Noida',
-      points: [
-        'Automated mobile app testing using Robot Framework and Appium',
-        'Created end-to-end test scenarios for payment flows',
-        'Improved test coverage by 25%',
-        'Collaborated with cross-functional teams on bug identification'
-      ]
-    },
-    {
-      company: 'AICTE (TechSaksham)',
-      position: 'AI Intern',
-      duration: 'February - March 2025',
-      location: 'Greater Noida',
-      points: [
-        'Developed ML models for predictive analytics',
-        'Implemented data preprocessing pipelines',
-        'Documented technical findings and presented to stakeholders',
-        'Gained expertise in scikit-learn and data analysis'
-      ]
-    },
-    {
-      company: 'AICTE (TechSaksham)',
-      position: 'Full Stack Web Development Intern',
-      duration: 'February - March 2025',
-      location: 'Remote',
-      points: [
-        'Built responsive web applications using React and Django',
-        'Implemented REST APIs and database schemas',
-        'Deployed applications to production environments',
-        'Mentored peers on web development best practices'
-      ]
-    }
-  ]
-
   return (
-    <section className="min-h-screen flex items-center justify-center py-20 px-4">
-      <div id="experience-content" className={`max-w-4xl mx-auto w-full ${isVisible ? 'fade-in-up' : 'opacity-0'}`}>
-        <h2 className="text-5xl font-bold font-syne mb-16 text-center">Experience</h2>
+    <section id="experience" className="relative py-20 sm:py-24 border-t border-[var(--border-subtle)]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeading
+          index="02"
+          eyebrow="Experience"
+          title="Where I&rsquo;ve"
+          highlight="built & shipped"
+          description="End-to-end QA testing across Paytm, Ooredoo, and Zamtel plus full-stack and ML internships."
+        />
 
-        <div className="space-y-12">
-          {experiences.map((exp, index) => (
-            <div key={index} className="relative card-hover">
-              {/* Timeline line */}
-              {index !== experiences.length - 1 && (
-                <div className="absolute left-6 top-20 w-0.5 h-24 bg-gradient-to-b from-cyan-accent to-transparent" />
-              )}
-
-              <div className="flex gap-6">
-                {/* Timeline dot */}
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 bg-cyan-accent rounded-full flex items-center justify-center text-dark-bg font-bold">
-                    {index + 1}
-                  </div>
-                </div>
-
-                {/* Content */}
-                <div className="flex-grow bg-gradient-to-r from-cyan-accent/10 to-transparent p-6 rounded-lg border border-cyan-accent/30">
-                  <div className="flex justify-between items-start mb-2">
+        {/* Editorial numbered row ledger (distinct from vertical node rail) */}
+        <div className="border-t border-[var(--border-subtle)]">
+          {experiences.map((exp, idx) => (
+            <Reveal key={exp.id} delay={idx * 0.06}>
+              <article className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 py-10 border-b border-[var(--border-subtle)] group hover:bg-[var(--bg-subtle)] transition-colors -mx-4 px-4 sm:mx-0 sm:px-4">
+                {/* Left Meta Column */}
+                <div className="lg:col-span-4 flex flex-col justify-between gap-4">
+                  <div className="flex items-baseline gap-4">
+                    <span className="font-mono text-2xl font-semibold text-accent-2">
+                      0{idx + 1}
+                    </span>
                     <div>
-                      <h3 className="text-2xl font-syne font-bold text-cyan-accent">{exp.position}</h3>
-                      <p className="text-gray-400 font-semibold">{exp.company}</p>
+                      <p className="font-mono text-xs text-[var(--text-muted)]">{exp.duration}</p>
+                      <p className="mt-1 inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--text-faint)]">
+                        <MapPin className="w-3 h-3" />
+                        {exp.location} · {exp.employmentType}
+                      </p>
                     </div>
                   </div>
 
-                  <p className="text-sm text-gray-500 mb-4">{exp.duration} • {exp.location}</p>
-
-                  <ul className="space-y-2">
-                    {exp.points.map((point, i) => (
-                      <li key={i} className="text-gray-300 flex items-start">
-                        <span className="text-cyan-accent mr-3 mt-1">▸</span>
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
+                  <div>
+                    <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] group-hover:text-accent transition-colors">
+                      {exp.position}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-accent">{exp.company}</p>
+                    {exp.current && (
+                      <span className="mt-3 inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider border border-[var(--border-strong)] bg-accent-soft text-accent">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        {exp.badge}
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </div>
+
+                {/* Right Detail Column */}
+                <div className="lg:col-span-8 flex flex-col justify-between gap-6">
+                  <div>
+                    <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--text-secondary)]">
+                      {exp.summary}
+                    </p>
+                    <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+                      {exp.points.map((point, i) => (
+                        <li
+                          key={i}
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--text-muted)]"
+                        >
+                          <ArrowRight className="w-4 h-4 text-accent shrink-0 mt-0.5" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {exp.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 font-mono text-[11px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

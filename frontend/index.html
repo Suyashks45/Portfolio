@@ -1,13 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Suyash Kumar - Portfolio</title>
-</head>
-<body>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>Suyash Kumar | QA Engineer &amp; Automation Tester</title>
+    <meta
+      name="description"
+      content="Portfolio of Suyash Kumar, QA Engineer & Automation Tester experienced in Functional, Regression, UI, API (Postman), Jira defect management, Ooredoo & Zamtel telecom QA, and Playwright with TypeScript."
+    />
+    <meta
+      name="keywords"
+      content="Suyash Kumar, QA Engineer, QA Automation, Manual Testing, Playwright, TypeScript, Postman, API Testing, Jira, Functional Testing, Regression Testing, Paytm QA Intern, Ooredoo, Zamtel"
+    />
+    <meta name="author" content="Suyash Kumar" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d0f0e" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Suyash Kumar — Backend Developer | QA Automation Engineer" />
+    <meta
+      property="og:description"
+      content="Building reliable backend APIs with Java &amp; Spring Boot, automated test suites with Robot Framework &amp; Appium, and full-stack web experiences."
+    />
+    <meta property="og:site_name" content="Suyash Kumar Portfolio" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Suyash Kumar — Backend Developer | QA Automation Engineer" />
+    <meta
+      name="twitter:description"
+      content="Backend Developer and QA Automation Engineer crafting scalable Java/Spring Boot APIs, automated testing frameworks, and full-stack solutions."
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fonts: Syne (Display), Plus Jakarta Sans (Body), IBM Plex Mono (Editorial Labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data: Person Schema -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Suyash Kumar",
+        "jobTitle": "QA Engineer & Automation Tester",
+        "email": "mailto:suyashkumar.273311@gmail.com",
+        "sameAs": [
+          "https://github.com/Suyashks45",
+          "https://www.linkedin.com/in/suyash-kumar-781114263/",
+          "https://leetcode.com/u/SuyashKumar45/"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Maharajganj",
+          "addressRegion": "Uttar Pradesh",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Dronacharya Group of Institutions"
+        },
+        "knowsAbout": [
+          "Java",
+          "Spring Boot",
+          "Python",
+          "Django",
+          "REST APIs",
+          "Robot Framework",
+          "Appium",
+          "Selenium",
+          "React",
+          "MySQL",
+          "MongoDB",
+          "AWS",
+          "GCP"
+        ]
+      }
+    </script>
+
+    <!-- Prevent flash of wrong theme before React hydrates -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sk-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-</body>
+  </body>
 </html>

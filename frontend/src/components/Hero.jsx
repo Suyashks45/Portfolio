@@ -1,91 +1,245 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowDownRight, ArrowUpRight, Download, Mail, MapPin } from 'lucide-react'
+import { profile } from '../data/portfolioData'
+import { GithubIcon, LeetcodeIcon, LinkedinIcon } from './ui/SocialIcons'
+
+const bentoStats = profile.heroHighlights
 
 export default function Hero() {
-  const [displayText, setDisplayText] = useState('')
-  const [textIndex, setTextIndex] = useState(0)
-  const [charIndex, setCharIndex] = useState(0)
-
-  const texts = ['Backend Developer', 'QA Automation Engineer', 'Full Stack Developer']
-  const currentText = texts[textIndex]
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [imgError, setImgError] = useState(false)
 
   useEffect(() => {
-    if (charIndex < currentText.length) {
-      const timer = setTimeout(() => {
-        setDisplayText(displayText + currentText[charIndex])
-        setCharIndex(charIndex + 1)
-      }, 100)
-      return () => clearTimeout(timer)
-    } else {
-      const timer = setTimeout(() => {
-        setDisplayText('')
-        setCharIndex(0)
-        setTextIndex((textIndex + 1) % texts.length)
-      }, 2000)
-      return () => clearTimeout(timer)
-    }
-  }, [charIndex, textIndex, currentText, displayText])
+    if (!profile.animatedRoles?.length || profile.animatedRoles.length <= 1) return
+    const timer = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % profile.animatedRoles.length)
+    }, 3000)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id)
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 
   return (
-    <section className="min-h-screen flex items-center justify-center pt-20 px-4">
-      <div className="text-center max-w-4xl mx-auto">
-        <h1 className="text-6xl md:text-7xl font-bold font-syne mb-6 fade-in-up">
-          Hi, I'm Suyash Kumar
-        </h1>
-        
-        <div className="text-2xl md:text-3xl text-cyan-accent font-syne mb-8 h-12">
-          <span>{displayText}</span>
-          <span className="animate-pulse">|</span>
-        </div>
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden"
+    >
+      {/* Dot matrix backdrop */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-dot-matrix [mask-image:radial-gradient(ellipse_75%_65%_at_50%_30%,black_25%,transparent_100%)]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -top-40 right-0 w-[520px] h-[520px] rounded-full bg-emerald-500/[0.06] blur-[140px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-0 left-[-80px] w-[380px] h-[380px] rounded-full bg-amber-500/[0.05] blur-[130px]"
+        aria-hidden="true"
+      />
 
-        <p className="text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
-          Passionate backend developer and QA automation engineer crafting robust, scalable solutions with Java, Spring Boot, and full-stack technologies.
-        </p>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-7">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="flex flex-wrap items-center gap-3 mb-6 font-mono text-xs text-[var(--text-muted)]"
+            >
+              <span className="inline-flex items-center gap-2 px-2.5 py-1 border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Available for opportunities
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-accent-2" />
+                Maharajganj, UP · India
+              </span>
+            </motion.div>
 
-        <div className="flex gap-6 justify-center mb-12 flex-wrap">
-          <button
-            onClick={() => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })}
-            className="px-8 py-3 bg-cyan-accent text-dark-bg font-bold rounded-lg hover:scale-105 transition-transform"
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.06 }}
+              className="text-4xl sm:text-6xl xl:text-[4.6rem] font-extrabold tracking-tight leading-[0.98] text-[var(--text-primary)]"
+            >
+              Suyash
+              <br />
+              <span className="highlight-word">Kumar</span>
+              <span className="text-accent-2">.</span>
+            </motion.h1>
+
+            {/* Clean inline role switcher */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.14 }}
+              className="mt-6 flex items-center gap-3 font-mono text-sm sm:text-base border-l-2 border-[var(--accent)] pl-4 h-7"
+              aria-live="polite"
+            >
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={roleIndex}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.25 }}
+                  className="text-[var(--text-primary)] font-medium"
+                >
+                  {profile.animatedRoles[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.2 }}
+              className="mt-6 text-[15px] sm:text-base lg:text-[1.08rem] leading-relaxed text-[var(--text-muted)] max-w-xl"
+            >
+              {profile.heroTagline}
+            </motion.p>
+
+            {/* Actions */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.26 }}
+              className="mt-8 flex flex-wrap items-center gap-3"
+            >
+              <button
+                type="button"
+                onClick={() => scrollToSection('projects')}
+                className="btn-solid px-6 py-3 rounded-lg text-sm cursor-pointer"
+              >
+                Explore Projects
+                <ArrowDownRight className="w-4 h-4" />
+              </button>
+              <a
+                href={profile.resume.filePath}
+                download={profile.resume.fileName}
+                className="btn-outline px-5 py-3 rounded-lg text-sm"
+              >
+                <Download className="w-4 h-4" />
+                Resume PDF
+              </a>
+              <button
+                type="button"
+                onClick={() => scrollToSection('contact')}
+                className="inline-flex items-center gap-1.5 px-3 py-3 text-sm font-semibold text-[var(--text-secondary)] hover:text-accent transition-colors cursor-pointer"
+              >
+                Let&rsquo;s talk
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </motion.div>
+
+            {/* Social bar */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.34 }}
+              className="mt-10 pt-6 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-5"
+            >
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--text-faint)]">
+                Connect
+              </span>
+              <a
+                href={profile.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-secondary)] hover:text-accent transition-colors"
+              >
+                <GithubIcon className="w-4 h-4" />
+                GitHub
+              </a>
+              <a
+                href={profile.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-secondary)] hover:text-accent transition-colors"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+                LinkedIn
+              </a>
+              <a
+                href={profile.social.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LeetCode profile"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-secondary)] hover:text-accent-2 transition-colors"
+              >
+                <LeetcodeIcon className="w-4 h-4" />
+                LeetCode
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                aria-label={`Email ${profile.name}`}
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-secondary)] hover:text-accent transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+                Email
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Right Bento Portrait + Stat Tiles */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 grid grid-cols-2 gap-3"
           >
-            View Projects
-          </button>
-          <a
-            href="/My_Resume.pdf"
-            download
-            className="px-8 py-3 border-2 border-cyan-accent text-cyan-accent font-bold rounded-lg hover:bg-cyan-accent/10 transition-colors"
-          >
-            Download Resume
-          </a>
-        </div>
+            {/* Tall Portrait Tile spanning both columns */}
+            <div className="col-span-2 studio-card overflow-hidden p-2">
+              <div className="relative aspect-[16/11] sm:aspect-[16/10] lg:aspect-[5/4] w-full overflow-hidden bg-[var(--bg-secondary)]">
+                {!imgError ? (
+                  <img
+                    src={profile.avatarUrl}
+                    alt={`Portrait of ${profile.name}`}
+                    className="w-full h-full object-cover object-[50%_32%]"
+                    onError={() => setImgError(true)}
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-dot-matrix">
+                    <span className="font-display text-6xl font-extrabold text-accent">
+                      {profile.monogram}
+                    </span>
+                  </div>
+                )}
+                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[11px] font-mono text-white/90">
+                  <span>{profile.name.toUpperCase()}</span>
+                  <span className="text-emerald-300">QA · AUTOMATION</span>
+                </div>
+              </div>
+            </div>
 
-        {/* Social Icons */}
-        <div className="flex gap-6 justify-center">
-          <a href="https://github.com/Suyashks45" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-cyan-accent transition-colors">
-            <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/suyash-kumar-781114263/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-cyan-accent transition-colors">
-            <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-            </svg>
-          </a>
-          <a href="https://www.facebook.com/suyash.kumar.7739814/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-cyan-accent transition-colors">
-            <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.333v21.333C0 23.403.597 24 1.325 24h11.497V14.708h-3.13v-3.62h3.13V8.412c0-3.1 1.894-4.787 4.66-4.787 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.62h-3.12V24h6.116c.73 0 1.325-.597 1.325-1.333V1.333C24 .597 23.403 0 22.675 0z" />
-            </svg>
-          </a>
-          <a href="https://leetcode.com/u/SuyashKumar45/" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-cyan-accent transition-colors">
-            <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M16.102 17.93h2.746v-5.686h4.306l-1.104-3.852h-3.202V8.5c0-.918.231-1.953 1.988-1.953h1.992V2.738h-2.746c-3.446 0-4.232 2.313-4.232 4.828v3.053H9.41l1.104 3.852h3.588v5.686Z" />
-            </svg>
-          </a>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <svg className="w-6 h-6 text-cyan-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
+            {/* 4 Compact Stat Tiles */}
+            {bentoStats.map((stat, idx) => (
+              <div key={stat.label} className="studio-card studio-card-hover p-4">
+                <p
+                  className={`font-display text-2xl sm:text-[1.7rem] font-bold leading-none ${
+                    idx % 2 === 1 ? 'text-accent-2' : 'text-accent'
+                  }`}
+                >
+                  {stat.value}
+                </p>
+                <p className="mt-2 text-xs font-semibold text-[var(--text-primary)]">
+                  {stat.label}
+                </p>
+                <p className="mt-0.5 font-mono text-[10px] text-[var(--text-faint)]">
+                  {stat.sub}
+                </p>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>

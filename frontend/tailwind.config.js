@@ -6,12 +6,14 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'dark-bg': '#0a0f1e',
-        'cyan-accent': '#00f5d4',
+        obsidian: '#0d0f0e',
+        mint: '#34d399',
+        amberwarm: '#f59e0b',
       },
       fontFamily: {
-        'syne': ['Syne', 'sans-serif'],
-        'dm-sans': ['DM Sans', 'sans-serif'],
+        display: ['Syne', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },
